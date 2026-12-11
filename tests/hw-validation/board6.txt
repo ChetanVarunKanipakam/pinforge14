@@ -1,0 +1,82 @@
+PINFORGE-LPC1768-VALIDATION 1
+R1 PCONP at entry = 0x042887DE
+R2 FLASHCFG at entry = 0x0000303A
+R3 PLL0STAT at entry = 0x00000000
+R4 SCS at entry = 0x00000008
+R5 CLKSRCSEL at entry = 0x00000000
+R6 CCLKCFG at entry = 0x00000000
+R7 PCLKSEL0 at entry = 0x000C0000
+R8 PCLKSEL1 at entry = 0x00000000
+R9 RSID at entry = 0x00000003
+R10 PINSEL0 at entry = 0x00000000
+R11 PINMODE0 at entry = 0x00000000
+R12 FIO0DIR at entry = 0x00000000
+R13 CPUID = 0x412FC230
+R14 NVIC priority readback of 31<<3 = 0x000000F8
+U1 UART0 FDR = 0x000000C1
+U2 UART0 TER = 0x00000080
+U3 UART0 IIR = 0x000000C1
+T1 Timer0 PCLK=CCLK/4 PR=0 MR0=999, 8 periods [cycles] = 32016
+T2 Timer0 PCLK=CCLK/4 PR=3 MR0=999, 8 periods [cycles] = 128000
+T3 Timer0 PCLK=CCLK/4 PR=0 MR0=0, 8 flags [cycles] = 0
+T4 Timer0 PCLK=CCLK PR=0 MR0=999, 8 periods [cycles] = 7997
+T5 Timer0 TC after 4000 cycles (PR=0, PCLK=CCLK/4) = 1008
+P1 PLL0STAT right after enabling = 0x01000022
+P2 PLL0 lock time [CPU cycles at 4 MHz] = 261
+P3 PLL0STAT locked = 0x01000022
+P4 PLL0STAT after connect = 0x03000022
+P5 PLL0STAT after disconnect = 0x01000022
+P6 PLL0STAT after disable = 0x00000022
+P7 PLL0STAT right after enable+connect in one feed = 0x03000022
+P8 PLL0STAT 20000 cycles later = 0x07000022
+P13 6 PLOCK reads back to back, right after first seen (bit i = read i) = 61
+P14 6 PLOCK reads with a gap, right after first seen (bit i = read i) = 63
+P9 PLOCK first read as 1 after enable [cycles, 0 = never] = 190
+P10 PLOCK 1->0 drops seen in 20000 cycles = 0
+P11 PLOCK level after 20000 cycles = 1
+P12 PLOCK first drop after being 1 [cycles, 0 = none] = 0
+Q11 PLOCK edge (cycles after enable, 0 = none) = 208
+Q12 PLOCK edge (cycles after enable, 0 = none) = 256
+Q13 PLOCK edge (cycles after enable, 0 = none) = 344
+Q16 PLOCK edges seen in 20000 cycles = 3
+Q21 PLOCK edge (cycles after enable, 0 = none) = 240
+Q22 PLOCK edge (cycles after enable, 0 = none) = 324
+Q23 PLOCK edge (cycles after enable, 0 = none) = 376
+Q26 PLOCK edges seen in 20000 cycles = 3
+Q31 PLOCK edge (cycles after enable, 0 = none) = 204
+Q32 PLOCK edge (cycles after enable, 0 = none) = 288
+Q33 PLOCK edge (cycles after enable, 0 = none) = 340
+Q36 PLOCK edges seen in 20000 cycles = 3
+Q41 PLOCK edge (cycles after enable, 0 = none) = 204
+Q42 PLOCK edge (cycles after enable, 0 = none) = 252
+Q43 PLOCK edge (cycles after enable, 0 = none) = 340
+Q46 PLOCK edges seen in 20000 cycles = 3
+G1 floating pin, pull-up mode = 1
+G2 floating pin, pull-down mode = 0
+G3 floating pin, no pull (read after a short wait) = 0
+G7 P2.0-P2.13 read with pull-up (bit n = P2.n) = 0x00003FFF
+G8 P2.0-P2.13 read with pull-down = 0x000007FF
+G9 P2.0-P2.13 read with no pull = 0x000007FF
+G10 P2.11-P2.13 each driven high, read after a wait = 0x00003800
+G11 P2.11-P2.13 each driven low, read after a wait = 0x00000000
+G12 FIOPIN reads (back to back) until the pin reads 1 after FIOSET, extra reads needed = 0
+G13 FIOPIN reads until the pin reads 0 after FIOCLR, extra reads needed = 1
+G4 FIOPIN after FIOSET (unmasked) = 0
+G5 FIOPIN of a masked pin = 0
+G6 FIOSET readback after masked FIOCLR (latch kept) = 1
+W1 MR1 after a start with the counter held in reset while MR1 = 30 and LER were written (30 = taken over) = 30
+W2 MR1 after writing MR1 = 30 and LER = 3 after the reset pulse, then enabling the counter without another reset = 30
+W11 MR0 in the same test as W2 (99 = taken over) = 99
+W3 MR1 read right after writing 60 and LER = 2 on a running counter (30 = not yet) = 60
+W4 MR1 read after a few periods (60 = taken over) = 60
+W5 PWM1.1 period, MR0 = 999 at PCLK = CCLK/4 [cycles] = 3998
+W6 PWM1.1 high time, MR1 = 250 [cycles] = 998
+W7 PWM1.5 double edge: rising edge after the PWM1.1 rising edge, MR4 = 200 [cycles] = 796
+W8 PWM1.5 double edge: falling edge after the PWM1.1 rising edge, MR5 = 700 [cycles] = 2796
+W9 MR1 = MR0: time the output is low [per mille of the samples] = 333
+W10 MAT2.0 toggle on MR0 match: time between edges [cycles] = 4005
+xy
+U4 LSR right after two THR writes = 0x00000000
+U5 LSR when idle = 0x00000060
+END
+(Q14, Q15, Q24, Q25, Q34, Q35, Q44, Q45 were 0: three edges per start; omitted here)

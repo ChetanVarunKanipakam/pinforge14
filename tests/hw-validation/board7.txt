@@ -1,0 +1,16 @@
+PINFORGE-LPC1768-VALIDATION 1
+(only the PWM lines of the run with hw_validate_7.hex were kept; the rest matched board6.txt)
+W1 MR1 after a start with the counter held in reset while MR1 = 30 and LER were written (30 = taken over) = 30
+W2 MR1 after writing MR1 = 30 and LER = 3 after the reset pulse, then enabling the counter without another reset = 30
+W11 MR0 in the same test as W2 (99 = taken over) = 99
+W3 MR1 read right after writing 60 and LER = 2 on a running counter (a first board gave 60) = 60
+W4 MR1 read after a few periods (60 = taken over) = 60
+W12 MR1 read back right after writing 77 without LER (77 = the written value, 60 = the live one) = 77
+W13 PWM1.1: cycles from enabling the counter to the first rising edge (about 4000 = first cycle low) = 44
+W5 PWM1.1 period, MR0 = 999 at PCLK = CCLK/4 [cycles] = 3996
+W6 PWM1.1 high time, MR1 = 250 [cycles] = 1006
+W7 PWM1.5 double edge: rising edge after the PWM1.1 rising edge, MR4 = 200 [cycles] = 806
+W8 PWM1.5 double edge: falling edge after the PWM1.1 rising edge, MR5 = 700 [cycles] = 2806
+W9 MR1 = MR0: time the output is low [per mille of the samples] = 333
+W10 MAT2.0 toggle on MR0 match: time between edges [cycles] = 4005
+END

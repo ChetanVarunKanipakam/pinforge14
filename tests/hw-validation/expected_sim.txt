@@ -1,0 +1,282 @@
+
+PINFORGE-LPC1768-VALIDATION 1
+R1 PCONP at entry = 0x042887DE
+R2 FLASHCFG at entry = 0x0000303A
+R3 PLL0STAT at entry = 0x00000000
+R4 SCS at entry = 0x00000000
+R5 CLKSRCSEL at entry = 0x00000000
+R6 CCLKCFG at entry = 0x00000000
+R7 PCLKSEL0 at entry = 0x00000000
+R8 PCLKSEL1 at entry = 0x00000000
+R9 RSID at entry = 0x00000001
+R10 PINSEL0 at entry = 0x00000000
+R11 PINMODE0 at entry = 0x00000000
+R12 FIO0DIR at entry = 0x00000000
+R13 CPUID = 0x412FC230
+R14 NVIC priority readback of 31<<3 = 0x000000F8
+U1 UART0 FDR = 0x000000C1
+U2 UART0 TER = 0x00000080
+U3 UART0 IIR = 0x000000C1
+T1 Timer0 PCLK=CCLK/4 PR=0 MR0=999, 8 periods [cycles] = 32008
+T2 Timer0 PCLK=CCLK/4 PR=3 MR0=999, 8 periods [cycles] = 128008
+T3 Timer0 PCLK=CCLK/4 PR=0 MR0=0, 8 flags [cycles] = 0
+T4 Timer0 PCLK=CCLK PR=0 MR0=999, 8 periods [cycles] = 8000
+T5 Timer0 TC after 4000 cycles (PR=0, PCLK=CCLK/4) = 1003
+P1 PLL0STAT right after enabling = 0x01000022
+P2 PLL0 lock time [CPU cycles at 4 MHz] = 222
+P3 PLL0STAT locked = 0x05000022
+P4 PLL0STAT after connect = 0x07000022
+P5 PLL0STAT after disconnect = 0x05000022
+P6 PLL0STAT after disable = 0x00000022
+P7 PLL0STAT right after enable+connect in one feed = 0x03000022
+P8 PLL0STAT 20000 cycles later = 0x07000022
+P13 6 PLOCK reads back to back, right after first seen (bit i = read i) = 63
+P14 6 PLOCK reads with a gap, right after first seen (bit i = read i) = 63
+P9 PLOCK first read as 1 after enable [cycles, 0 = never] = 219
+P10 PLOCK 1->0 drops seen in 20000 cycles = 0
+P11 PLOCK level after 20000 cycles = 1
+P12 PLOCK first drop after being 1 [cycles, 0 = none] = 0
+Q11 PLOCK edge (cycles after enable, 0 = none) = 215
+Q12 PLOCK edge (cycles after enable, 0 = none) = 0
+Q13 PLOCK edge (cycles after enable, 0 = none) = 0
+Q14 PLOCK edge (cycles after enable, 0 = none) = 0
+Q15 PLOCK edge (cycles after enable, 0 = none) = 0
+Q16 PLOCK edges seen in 20000 cycles = 1
+Q21 PLOCK edge (cycles after enable, 0 = none) = 215
+Q22 PLOCK edge (cycles after enable, 0 = none) = 0
+Q23 PLOCK edge (cycles after enable, 0 = none) = 0
+Q24 PLOCK edge (cycles after enable, 0 = none) = 0
+Q25 PLOCK edge (cycles after enable, 0 = none) = 0
+Q26 PLOCK edges seen in 20000 cycles = 1
+Q31 PLOCK edge (cycles after enable, 0 = none) = 215
+Q32 PLOCK edge (cycles after enable, 0 = none) = 0
+Q33 PLOCK edge (cycles after enable, 0 = none) = 0
+Q34 PLOCK edge (cycles after enable, 0 = none) = 0
+Q35 PLOCK edge (cycles after enable, 0 = none) = 0
+Q36 PLOCK edges seen in 20000 cycles = 1
+Q41 PLOCK edge (cycles after enable, 0 = none) = 215
+Q42 PLOCK edge (cycles after enable, 0 = none) = 0
+Q43 PLOCK edge (cycles after enable, 0 = none) = 0
+Q44 PLOCK edge (cycles after enable, 0 = none) = 0
+Q45 PLOCK edge (cycles after enable, 0 = none) = 0
+Q46 PLOCK edges seen in 20000 cycles = 1
+G1 floating pin, pull-up mode = 1
+G2 floating pin, pull-down mode = 0
+G3 floating pin, no pull (read after a short wait) = 0
+G7 P2.0-P2.13 read with pull-up (bit n = P2.n) = 0x00003FFF
+G8 P2.0-P2.13 read with pull-down = 0x00000000
+G9 P2.0-P2.13 read with no pull = 0x00000000
+G10 P2.11-P2.13 each driven high, read after a wait = 0x00003800
+G11 P2.11-P2.13 each driven low, read after a wait = 0x00000000
+G12 FIOPIN reads (back to back) until the pin reads 1 after FIOSET, extra reads needed = 0
+G13 FIOPIN reads until the pin reads 0 after FIOCLR, extra reads needed = 0
+G4 FIOPIN after FIOSET (unmasked) = 1
+G5 FIOPIN of a masked pin = 0
+G6 FIOSET readback after masked FIOCLR (latch kept) = 1
+W1 MR1 after a start with the counter held in reset while MR1 = 30 and LER were written (30 = taken over) = 30
+W2 MR1 after writing MR1 = 30 and LER = 3 after the reset pulse, then enabling the counter without another reset = 30
+W11 MR0 in the same test as W2 (99 = taken over) = 99
+W3 MR1 read right after writing 60 and LER = 2 on a running counter (a first board gave 60) = 60
+W4 MR1 read after a few periods (60 = taken over) = 60
+W12 MR1 read back right after writing 77 without LER (77 = the written value, 60 = the live one) = 77
+W13 PWM1.1: cycles from enabling the counter to the first rising edge (about 4000 = first cycle low) = 33
+X11 PWM1.1 edge (cycles after enabling, 0 = none) = 15
+X12 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X13 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X14 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X15 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X16 PWM1.1 edges seen = 1
+X21 PWM1.1 edge (cycles after enabling, 0 = none) = 15
+X22 PWM1.1 edge (cycles after enabling, 0 = none) = 79196
+X23 PWM1.1 edge (cycles after enabling, 0 = none) = 79597
+X24 PWM1.1 edge (cycles after enabling, 0 = none) = 118803
+X25 PWM1.1 edge (cycles after enabling, 0 = none) = 119204
+X26 PWM1.1 edges seen = 5
+X31 PWM1.1 edge (cycles after enabling, 0 = none) = 15
+X32 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X33 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X34 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X35 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X36 PWM1.1 edges seen = 1
+X41 PWM1.1 edge (cycles after enabling, 0 = none) = 15
+X42 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X43 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X44 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X45 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X46 PWM1.1 edges seen = 1
+Y1 pin level just before enabling the counter = 0
+V11 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 40018
+V12 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 0
+V13 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 0
+V14 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 0
+V15 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 0
+V16 W9 case: edges seen = 1
+Y2 pin level just before enabling the counter = 0
+V21 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 40018
+V22 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 0
+V23 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 0
+V24 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 0
+V25 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 0
+V26 W9 case: edges seen = 1
+Y3 pin level just before enabling the counter = 0
+V31 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 40018
+V32 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 0
+V33 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 0
+V34 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 0
+V35 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 0
+V36 W9 case: edges seen = 1
+Y4 pin level just before enabling the counter = 0
+V41 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 40018
+V42 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 0
+V43 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 0
+V44 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 0
+V45 W9 case: PWM1.1 edge (cycles after enabling, 0 = none) = 0
+V46 W9 case: edges seen = 1
+W5 PWM1.1 period, MR0 = 999 at PCLK = CCLK/4 [cycles] = 4001
+W6 PWM1.1 high time, MR1 = 250 [cycles] = 1001
+W7 PWM1.5 double edge: rising edge after the PWM1.1 rising edge, MR4 = 200 [cycles] = 797
+W8 PWM1.5 double edge: falling edge after the PWM1.1 rising edge, MR5 = 700 [cycles] = 2801
+W9 MR1 = MR0: time the output is low [per mille of the samples] = 311
+W10 MAT2.0 toggle on MR0 match: time between edges [cycles] = 4007
+S1 SSP0 CR0 at entry = 0x00000000
+S2 SSP0 CR1 at entry = 0x00000000
+S3 SSP0 SR at entry = 0x00000003
+S4 SSP0 CPSR at entry = 0x00000000
+S5 SSP0 IMSC at entry = 0x00000000
+S6 SSP0 RIS at entry = 0x00000008
+S7 SSP0 MIS at entry = 0x00000000
+S8 SSP0 DMACR at entry = 0x00000000
+S9 CPSR read back after writing 3 = 0x00000002
+S10 CPSR read back after writing 0 = 0x00000000
+S11 CPSR read back after writing 255 = 0x000000FE
+S12 SR right after enabling (loopback, 8 bit, SCK = PCLK/2) = 0x00000003
+S13 RIS with nothing sent (bit 3 = TX FIFO half empty) = 0x00000008
+S14 DR read with an empty RX FIFO = 0x00000000
+Z1 cycles from the DR write until SR.BSY reads 1 = 14
+Z2 cycles from the DR write until SR.BSY reads 0 (one 8 bit frame at SCK = PCLK/2) = 89
+S15 SR when the frame is done (RNE set, BSY clear?) = 0x00000007
+S16 DR after sending 0xA5 in loopback = 0x000000A5
+S17 DR after sending 0xFF with DSS = 3 (4 bit frame) = 0x0000000F
+S18 DR after sending 0xBEEF with DSS = 15 (16 bit frame) = 0x0000BEEF
+S19 DR after writing 0x1A5 with DSS = 7 (is bit 8 dropped?) = 0x000000A5
+S20 RIS after 9 frames without reading the RX FIFO (bit 0 = receive overrun) = 0x0000000D
+S21 the first four DR reads after the overrun (0x11 12 13 14 = the first frames were kept) = 0x11121314
+S22 the next four DR reads = 0x15161718
+S23 SR after reading 8 values (RNE = 0 means no ninth frame was kept) = 0x00000003
+S24 a ninth DR read = 0x00000000
+S25 RXRIS after 1..5 unread frames (bit n = after n+1 frames; half full = 4) = 0x00000018
+Z3 cycles from the DR write until RIS.RTRIS (receive timeout, 32 bit times after the frame) = 336
+S26 RIS at that moment = 0x0000000A
+S27 RIS after reading DR and writing ICR = 3 (TXRIS stays) = 0x00000008
+S28 IMSC read back after writing 0xF = 0x0000000F
+S29 MIS with IMSC = 0xF and an empty TX FIFO = 0x00000008
+S33 CR1 read back after writing MS while SSE = 1 (MS only writable while SSE = 0) = 0x00000003
+S34 CR1 read back after writing MS while SSE = 0 = 0x00000004
+S30 P0.15 (SCK0) level when idle, CPOL = 0 = 0x00000000
+S31 P0.15 (SCK0) level when idle, CPOL = 1 = 0x00000001
+S32 P0.16 (SSEL0) level when idle = 0x00000001
+Z4 cycles from the DR write until P0.16 (SSEL0) reads low (slow clock: 400 cycles per bit) = 35
+Z5 cycles from the DR write until SSEL0 is high again (one 8 bit frame) = 3625
+Z6 cycles from the DR write until SR.BSY reads 0 = 3647
+Z7 cycles from the DR write until SR.RNE reads 1 = 3663
+Z8 two back-to-back frames: cycles until SSEL0 first goes high (end of frame 1; about 3600 if SSEL pulses high between frames, about 7200 if it stays low; 0 = never) = 7232
+Z9 two back-to-back frames: cycles until SSEL0 falls again (start of frame 2; 0 = it never fell again, SSEL stayed low between the frames) = 0
+Z10 two back-to-back frames: cycles until SSEL0 is high again (end of frame 2; 0 = not measured because SSEL never fell) = 0
+D1 PCONP bit 29 (PCGPDMA) at entry (the GPDMA is off after reset) = 0x00000000
+D2 DMACIntStat after power-up = 0x00000000
+D3 DMACRawIntTCStat = 0x00000000
+D4 DMACRawIntErrStat = 0x00000000
+D5 DMACEnbldChns = 0x00000000
+D6 DMACConfig = 0x00000000
+D7 DMACSync = 0x00000000
+D8 DMACSoftBReq = 0x00000000
+D9 channel 0 SrcAddr at reset = 0x00000000
+D10 channel 0 DestAddr at reset = 0x00000000
+D11 channel 0 LLI at reset = 0x00000000
+D12 channel 0 Control at reset = 0x00000000
+D13 channel 0 Config at reset = 0x00000000
+D14 SrcAddr read back after writing 0xFFFFFFFF = 0xFFFFFFFF
+D15 DestAddr read back after writing 0xFFFFFFFF = 0xFFFFFFFF
+D16 LLI read back after writing 0xFFFFFFFF (model: all bits kept) = 0xFFFFFFFF
+D17 Control read back after writing 0xFFFFFFFF = 0xFFFFFFFF
+D18 Config read back after writing 0xFFFFFFFE (E = 0; the active bit 17 is read only; model: 0x5FFFE) = 0x0005FFFE
+D19 DMACConfig read back after writing 0xFFFFFFFF (UM10360: only E and M exist, bits 31:2 reserved; model 0x3) = 0x00000003
+D20 DMACSync read back after writing 0xFFFFFFFF (model 0xFFFF) = 0x0000FFFF
+D21 SC.DMAREQSEL read back after writing 0xFFFFFFFF (model 0xFF) = 0x000000FF
+E1 16 words RAM -> RAM, bursts of 4 (Control.I = 1, ITC mask = 0) [cycles] = 53
+D22 the last copied word ddst[15] (0x10101010) = 0x10101010
+D23 SrcAddr after the transfer minus the start (model: +64) = 0x00000040
+D24 DestAddr after the transfer minus the start = 0x00000040
+D25 Control after the transfer: TransferSize [11:0] reads back as = 0x00000000
+D26 Config after the transfer (E should be 0) = 0x00000000
+D27 DMACEnbldChns after = 0x00000000
+D28 DMACRawIntTCStat (Control.I = 1) = 0x00000001
+D29 DMACIntTCStat with the mask ITC = 0 and Control.I = 1 (model: 0, the raw flag D28 is set but the masked status is not) = 0x00000000
+D30 DMACRawIntTCStat with Control.I = 0 (model: 0, no terminal count at all) = 0x00000000
+D31 DMACIntTCStat with the mask ITC = 1 and I = 1 = 0x00000001
+E2 256 words RAM -> RAM, bursts of 16 [cycles] = 565
+E3 256 words RAM -> RAM, single transfers (burst size 1) [cycles] = 1037
+E4 256 words RAM -> RAM, one burst of 256 [cycles] = 525
+E5 16 words flash -> RAM, bursts of 4 [cycles] = 53
+D32 ddst[15] after the flash copy (0x9ABCDEF0) = 0x9ABCDEF0
+E6 16 words RAM -> AHB SRAM 0x2007C000, bursts of 4 [cycles] = 53
+D33 the AHB SRAM word 15 (0x10101010) = 0x10101010
+E7 64 bytes RAM -> RAM, 8 bit transfers, bursts of 4 [cycles] = 181
+D34 four bytes 11 12 13 14 -> one word (8 bit -> 32 bit packing; model: 0x14131211) = 0x14131211
+D35 one 32 bit source transfer -> 8 bit destination (unpacked into four byte writes; ddst[0] afterwards, model 0xAABBCCDD) = 0xAABBCCDD
+D36 one 32 bit source transfer -> 16 bit destination (two half word writes; ddst[0] afterwards, model 0xAABBCCDD) = 0xAABBCCDD
+D37 SI = 0, DI = 1: word 3 of the destination (model 0xAABBCCDD) = 0xAABBCCDD
+D38 SI = 1, DI = 0: the destination word (the last source word wins: 0x04040404) = 0x04040404
+E8 cycles until a write to the unmapped 0x60000000 stops the channel = 13
+D39 DMACRawIntErrStat after it (model 0x1) = 0x00000001
+D40 DMACIntErrStat (IE = 1) = 0x00000001
+D41 DMACEnbldChns after it (channel disabled?) = 0x00000000
+D42 Config after it = 0x00004000
+D43 RawIntErrStat after a write to flash (model 0x1) = 0x00000001
+D44 RawIntErrStat after a read of the NVIC 0xE000E100 (System Control Space; model 0x1) = 0x00000001
+D45 RawIntErrStat after a read of the unmapped 0x60000000 (model 0x1) = 0x00000001
+D46 RawIntErrStat after reading DMACConfig itself as a source (model 0) = 0x00000000
+D47 RawIntErrStat after a write to the fast GPIO FIO2PIN (model 0: reachable) = 0x00000000
+D48 Halt = 1 at the start: ddst[0] after 300 loop turns (model 0: nothing moves) = 0x00000000
+D49 Active bit (Config bit 17) of a halted channel with nothing started = 0x00000000
+D50 after clearing Halt the transfer completes: ddst[15] = 0x10101010
+D51 Active bit right after enabling a long memory to memory transfer (model 1) = 0x00000001
+E9 TransferSize still to do after about 20 loop turns of a 256 word single-transfer copy = 194
+D52 TransferSize read back after clearing E (the transfer stopped there) = 0x000000C1
+D53 DMACEnbldChns after clearing E = 0x00000000
+E10 two linked items of 16 words each [cycles] = 110
+D54 list: ddst[31] after the second item (0xC0DE001F) = 0xC0DE001F
+D55 list: LLI register after the last item = 0x00000000
+D56 list: RawIntTCStat (only the last item has I) = 0x00000001
+E11 one item of 32 words (compare with E10: the cost of loading a list item) [cycles] = 101
+D57 UART2 TX DMA (line 12), FCR = 0x09 (FIFO + DMA mode), burst size 1: bytes moved into a UART whose FIFO does not drain (the request stays while the FIFO is not full; model 17 = FIFO 16 + shift register) = 0x00000011
+D58 the same with FCR = 0x01 (FIFO but no DMA mode bit 3; model 0: no request) = 0x00000000
+D59 the same with FCR = 0x00 (FIFO off; model 0) = 0x00000000
+D60 FCR = 0x09 and DBSize = 4 (the UART only makes burst requests, asserted while its FIFO is not full: the last burst overfills it and the extra bytes are lost; bytes taken from memory, model 20) = 0x00000014
+E12 Timer3 MR0 paced DMA: cycles from starting the timer to the first transfer (MR0 = 99: 400 cycles) = 445
+E13 cycles between the first and the second transfer (400 = one timer period) = 422
+E14 cycles between the second and the third transfer = 347
+D61 Timer3 match with MCR = 0 (no interrupt, no reset): ddst[0] after the first match (model 0xA0: the request does not need MCR) = 0x000000A0
+D62 DACCTRL read back after writing 0xF (model 0xE, INT_DMA_REQ read only; bit 0 may already be set) = 0x0000000E
+D63 DACCNTVAL read back after writing 0x12345 (model 0x2345) = 0x00002345
+E15 DAC time-out counter, DACCNTVAL = 99: cycles to the first INT_DMA_REQ (model 396 = 99 x 4) = 395
+E16 cycles between the first and second request (396 if the period is DACCNTVAL clocks, 400 if DACCNTVAL + 1) = 397
+D64 DACR read back after writing 0x1FFFF (VALUE + BIAS: model 0x1FFC0) = 0x0001FFC0
+D73 DACCNTVAL written 0x1234 and read back with P0.26 NOT switched to AOUT (model 0: the access is ignored and reads 0) = 0x00000000
+D74 DACCNTVAL after switching AOUT on again (0x42: the write without AOUT was ignored, 0x1234: it was accepted; model 0x42) = 0x00000042
+D65 ADC burst by DMA (line 4, AD0INTEN = 1): number of the 4 words with DONE set (model 4) = 0x00000004
+D66 DMACEnbldChns after the 4 conversions (the channel finished: 0) = 0x00000000
+E17 SSP0 loopback, 16 bytes by two DMA channels (TX bursts of 4, RX bursts of 4): cycles until both channels are done (model about 1100: 16 x 64 cycles of SCK) = 1167
+D67 SSP loopback by DMA: the first four received bytes (0x43424140) = 0x43424140
+D68 the last four received bytes (0x4F4E4D4C) = 0x4F4E4D4C
+D69 SSP0 RIS after the transfer (no overrun: bit 0 clear) = 0x00000000
+D75 DMACSoftBReq read while SSP0 TX has a DMA request pending (TXDMAE = 1, TX FIFO empty) and no channel serves it (0x1: the read shows hardware requests too; model 0: software requests only) = 0x00000000
+D76 DMACSoftSReq read at the same moment (model 0) = 0x00000000
+D70 memory to peripheral on line 5 with no request: ddst[0] after 100 loop turns (model 0) = 0x00000000
+D71 after a software burst request (DMACSoftBReq bit 5; DBSize = 4): TransferSize left (model 12) = 0x0000000C
+D72 DMACSoftBReq afterwards (the request is used up: 0) = 0x00000000
+D99 GPDMA register read with PCONP bit 29 cleared (model: reads 0, writes ignored; if this line is the last one the board faulted and the remaining lines are lost) = 0x00000000
+xy
+U4 LSR right after two THR writes = 0x00000000
+U5 LSR when idle = 0x00000060
+END

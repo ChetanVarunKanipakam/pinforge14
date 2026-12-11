@@ -1,0 +1,39 @@
+PINFORGE-LPC1768-VALIDATION 1
+W1 MR1 after a start with the counter held in reset while MR1 = 30 and LER were written (30 = taken over) = 30
+W2 MR1 after writing MR1 = 30 and LER = 3 after the reset pulse, then enabling the counter without another reset = 30
+W11 MR0 in the same test as W2 (99 = taken over) = 99
+W3 MR1 read right after writing 60 and LER = 2 on a running counter (a first board gave 60) = 60
+W4 MR1 read after a few periods (60 = taken over) = 60
+W12 MR1 read back right after writing 77 without LER (77 = the written value, 60 = the live one) = 77
+W13 PWM1.1: cycles from enabling the counter to the first rising edge (about 4000 = first cycle low) = 44
+X11 PWM1.1 edge (cycles after enabling, 0 = none) = 35
+X12 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X13 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X14 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X15 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X16 PWM1.1 edges seen = 1
+X21 PWM1.1 edge (cycles after enabling, 0 = none) = 35
+X22 PWM1.1 edge (cycles after enabling, 0 = none) = 79231
+X23 PWM1.1 edge (cycles after enabling, 0 = none) = 79625
+X24 PWM1.1 edge (cycles after enabling, 0 = none) = 118819
+X25 PWM1.1 edge (cycles after enabling, 0 = none) = 119221
+X26 PWM1.1 edges seen = 5
+X31 PWM1.1 edge (cycles after enabling, 0 = none) = 35
+X32 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X33 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X34 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X35 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X36 PWM1.1 edges seen = 1
+X41 PWM1.1 edge (cycles after enabling, 0 = none) = 35
+X42 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X43 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X44 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X45 PWM1.1 edge (cycles after enabling, 0 = none) = 0
+X46 PWM1.1 edges seen = 1
+W5 PWM1.1 period, MR0 = 999 at PCLK = CCLK/4 [cycles] = 4000
+W6 PWM1.1 high time, MR1 = 250 [cycles] = 1003
+W7 PWM1.5 double edge: rising edge after the PWM1.1 rising edge, MR4 = 200 [cycles] = 803
+W8 PWM1.5 double edge: falling edge after the PWM1.1 rising edge, MR5 = 700 [cycles] = 2800
+W9 MR1 = MR0: time the output is low [per mille of the samples] = 333
+W10 MAT2.0 toggle on MR0 match: time between edges [cycles] = 3995
+END

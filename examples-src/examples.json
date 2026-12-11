@@ -1,0 +1,2417 @@
+[
+  {
+    "id": "oled_hello",
+    "title": "OLED 128x64 (SSD1306, I2C2): hello + uptime",
+    "file": "oled_hello.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "oled1",
+          "type": "oled",
+          "x": 340,
+          "y": 200,
+          "attrs": {
+            "color": "white",
+            "i2c-address": "0x3C",
+            "height": "64"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "oled1:GND",
+          "bluepill:GND.3",
+          "black"
+        ],
+        [
+          "oled1:VCC",
+          "bluepill:3V3.2",
+          "red"
+        ],
+        [
+          "oled1:SCL",
+          "bluepill:PB10",
+          "green"
+        ],
+        [
+          "oled1:SDA",
+          "bluepill:PB11",
+          "blue"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "oled_anim",
+    "title": "OLED 128x64: animation at 400 kHz (fast mode)",
+    "file": "oled_anim.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "oled1",
+          "type": "oled",
+          "x": 340,
+          "y": 200,
+          "attrs": {
+            "color": "dual",
+            "i2c-address": "0x3C",
+            "height": "64"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "oled1:GND",
+          "bluepill:GND.3",
+          "black"
+        ],
+        [
+          "oled1:VCC",
+          "bluepill:3V3.2",
+          "red"
+        ],
+        [
+          "oled1:SCL",
+          "bluepill:PB10",
+          "green"
+        ],
+        [
+          "oled1:SDA",
+          "bluepill:PB11",
+          "blue"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "i2c_scan",
+    "title": "I2C scanner for I2C1 + I2C2 (Serial Monitor)",
+    "file": "i2c_scan.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "oled1",
+          "type": "oled",
+          "x": 340,
+          "y": 200,
+          "attrs": {
+            "color": "white",
+            "i2c-address": "0x3C",
+            "height": "64"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "oled1:GND",
+          "bluepill:GND.3",
+          "black"
+        ],
+        [
+          "oled1:VCC",
+          "bluepill:3V3.2",
+          "red"
+        ],
+        [
+          "oled1:SCL",
+          "bluepill:PB10",
+          "green"
+        ],
+        [
+          "oled1:SDA",
+          "bluepill:PB11",
+          "blue"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mpu6050_read",
+    "title": "MPU-6050 accel/gyro/temperature (Serial Monitor)",
+    "file": "mpu6050_read.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "mpu1",
+          "type": "mpu6050",
+          "x": 340,
+          "y": 200,
+          "attrs": {
+            "ax": "0",
+            "ay": "0",
+            "az": "1",
+            "gx": "0",
+            "gy": "0",
+            "gz": "0",
+            "temp": "25"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "mpu1:GND",
+          "bluepill:GND.3",
+          "black"
+        ],
+        [
+          "mpu1:VCC",
+          "bluepill:3V3.2",
+          "red"
+        ],
+        [
+          "mpu1:SCL",
+          "bluepill:PB10",
+          "green"
+        ],
+        [
+          "mpu1:SDA",
+          "bluepill:PB11",
+          "blue"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "bme280_oled",
+    "title": "BME280 weather station on an OLED (2 devices, 1 bus)",
+    "file": "bme280_oled.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "oled1",
+          "type": "oled",
+          "x": 300,
+          "y": 200,
+          "attrs": {
+            "color": "white",
+            "i2c-address": "0x3C",
+            "height": "64"
+          }
+        },
+        {
+          "id": "bme1",
+          "type": "bme280",
+          "x": 560,
+          "y": 200,
+          "attrs": {
+            "temp": "23.5",
+            "pres": "1008.3",
+            "hum": "46"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "oled1:GND",
+          "bluepill:GND.3",
+          "black"
+        ],
+        [
+          "oled1:VCC",
+          "bluepill:3V3.2",
+          "red"
+        ],
+        [
+          "oled1:SCL",
+          "bluepill:PB10",
+          "green"
+        ],
+        [
+          "oled1:SDA",
+          "bluepill:PB11",
+          "blue"
+        ],
+        [
+          "bme1:GND",
+          "bluepill:GND.3",
+          "black"
+        ],
+        [
+          "bme1:VCC",
+          "bluepill:3V3.2",
+          "red"
+        ],
+        [
+          "bme1:SCL",
+          "bluepill:PB10",
+          "green"
+        ],
+        [
+          "bme1:SDA",
+          "bluepill:PB11",
+          "blue"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "ds3231_lcd_clock",
+    "title": "DS3231 clock shown on an I2C LCD (needs 5 V)",
+    "file": "ds3231_lcd_clock.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "rtc1",
+          "type": "ds3231",
+          "x": 540,
+          "y": 50,
+          "attrs": {
+            "temp": "25",
+            "start": "",
+            "eeprom": "yes",
+            "eeaddr": "0x57"
+          }
+        },
+        {
+          "id": "lcd1",
+          "type": "lcdi2c",
+          "x": 250,
+          "y": 340,
+          "attrs": {
+            "i2c-address": "0x27"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "rtc1:GND",
+          "bluepill:GND.3",
+          "black"
+        ],
+        [
+          "rtc1:VCC",
+          "bluepill:5V",
+          "red"
+        ],
+        [
+          "rtc1:SCL",
+          "bluepill:PB10",
+          "green"
+        ],
+        [
+          "rtc1:SDA",
+          "bluepill:PB11",
+          "blue"
+        ],
+        [
+          "lcd1:GND",
+          "bluepill:GND.3",
+          "black"
+        ],
+        [
+          "lcd1:VCC",
+          "bluepill:5V",
+          "red"
+        ],
+        [
+          "lcd1:SCL",
+          "bluepill:PB10",
+          "green"
+        ],
+        [
+          "lcd1:SDA",
+          "bluepill:PB11",
+          "blue"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "eeprom_counter",
+    "title": "AT24C32 EEPROM boot counter (survives Stop/Run, needs pull-ups)",
+    "file": "eeprom_counter.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "ee1",
+          "type": "at24",
+          "x": 340,
+          "y": 240,
+          "attrs": {
+            "size": "24C32",
+            "wp": "0"
+          }
+        },
+        {
+          "id": "r1",
+          "type": "res",
+          "x": 560,
+          "y": 80,
+          "attrs": {
+            "value": "4700"
+          }
+        },
+        {
+          "id": "r2",
+          "type": "res",
+          "x": 560,
+          "y": 120,
+          "attrs": {
+            "value": "4700"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "ee1:GND",
+          "bluepill:GND.3",
+          "black"
+        ],
+        [
+          "ee1:VCC",
+          "bluepill:3V3.2",
+          "red"
+        ],
+        [
+          "ee1:SCL",
+          "bluepill:PB10",
+          "green"
+        ],
+        [
+          "ee1:SDA",
+          "bluepill:PB11",
+          "blue"
+        ],
+        [
+          "r1:1",
+          "bluepill:PB10",
+          "green"
+        ],
+        [
+          "r1:2",
+          "bluepill:3V3.2",
+          "red"
+        ],
+        [
+          "r2:1",
+          "bluepill:PB11",
+          "blue"
+        ],
+        [
+          "r2:2",
+          "bluepill:3V3.2",
+          "red"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_start",
+    "board": "lpc1768",
+    "title": "LPC1768 start here: blink + button + UART0 (lpc17xx.h)",
+    "file": "lpc_start.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "led1",
+          "type": "led",
+          "x": 140,
+          "y": 380,
+          "attrs": {
+            "color": "red"
+          }
+        },
+        {
+          "id": "btn1",
+          "type": "btn",
+          "x": 300,
+          "y": 380,
+          "attrs": {
+            "color": "green"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "led1:A",
+          "lpc1768:P2.0",
+          "green"
+        ],
+        [
+          "led1:C",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "btn1:1.l",
+          "lpc1768:P2.1",
+          "blue"
+        ],
+        [
+          "btn1:2.l",
+          "lpc1768:GND.3",
+          "black"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_irq",
+    "board": "lpc1768",
+    "title": "LPC1768 interrupts: Timer0 + GPIO interrupt + UART0",
+    "file": "lpc_irq.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "led1",
+          "type": "led",
+          "x": 140,
+          "y": 380,
+          "attrs": {
+            "color": "red"
+          }
+        },
+        {
+          "id": "btn1",
+          "type": "btn",
+          "x": 300,
+          "y": 380,
+          "attrs": {
+            "color": "green"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "led1:A",
+          "lpc1768:P2.0",
+          "green"
+        ],
+        [
+          "led1:C",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "btn1:1.l",
+          "lpc1768:P2.1",
+          "blue"
+        ],
+        [
+          "btn1:2.l",
+          "lpc1768:GND.3",
+          "black"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_pll100",
+    "board": "lpc1768",
+    "title": "LPC1768 PLL0: run at 100 MHz, SysTick blink, UART0 115200",
+    "file": "lpc_pll100.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "led1",
+          "type": "led",
+          "x": 140,
+          "y": 380,
+          "attrs": {
+            "color": "red"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "led1:A",
+          "lpc1768:P2.0",
+          "green"
+        ],
+        [
+          "led1:C",
+          "lpc1768:GND.3",
+          "black"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_adc",
+    "board": "lpc1768",
+    "title": "LPC1768 ADC: potentiometer on P1.31 (AD0.5) + UART0",
+    "file": "lpc_adc.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "led1",
+          "type": "led",
+          "x": 140,
+          "y": 380,
+          "attrs": {
+            "color": "red"
+          }
+        },
+        {
+          "id": "pot1",
+          "type": "pot",
+          "x": 320,
+          "y": 390,
+          "attrs": {}
+        }
+      ],
+      "wires": [
+        [
+          "led1:A",
+          "lpc1768:P2.0",
+          "green"
+        ],
+        [
+          "led1:C",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "pot1:SIG",
+          "lpc1768:P1.31",
+          "orange"
+        ],
+        [
+          "pot1:VCC",
+          "lpc1768:3V3.3",
+          "red"
+        ],
+        [
+          "pot1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_i2c_eeprom",
+    "board": "lpc1768",
+    "title": "LPC1768 I2C2: AT24C32 EEPROM boot counter (status-code driver)",
+    "file": "lpc_i2c_eeprom.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "ee1",
+          "type": "at24",
+          "x": 520,
+          "y": 130,
+          "attrs": {
+            "size": "24C32",
+            "wp": "0"
+          }
+        },
+        {
+          "id": "r1",
+          "type": "res",
+          "x": 660,
+          "y": 60,
+          "attrs": {
+            "value": "4700"
+          }
+        },
+        {
+          "id": "r2",
+          "type": "res",
+          "x": 660,
+          "y": 100,
+          "attrs": {
+            "value": "4700"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "ee1:GND",
+          "lpc1768:GND.1",
+          "black"
+        ],
+        [
+          "ee1:VCC",
+          "lpc1768:3V3.1",
+          "red"
+        ],
+        [
+          "ee1:SCL",
+          "lpc1768:P0.11",
+          "green"
+        ],
+        [
+          "ee1:SDA",
+          "lpc1768:P0.10",
+          "blue"
+        ],
+        [
+          "r1:1",
+          "lpc1768:P0.11",
+          "green"
+        ],
+        [
+          "r1:2",
+          "lpc1768:3V3.1",
+          "red"
+        ],
+        [
+          "r2:1",
+          "lpc1768:P0.10",
+          "blue"
+        ],
+        [
+          "r2:2",
+          "lpc1768:3V3.1",
+          "red"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_knight",
+    "board": "lpc1768",
+    "title": "LPC1768 LED bar: Knight Rider on P2.0-P2.9",
+    "file": "lpc_knight.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "bar1",
+          "type": "bar",
+          "x": 80,
+          "y": 400,
+          "attrs": {
+            "color": "green"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "bar1:A1",
+          "lpc1768:P2.0",
+          "green"
+        ],
+        [
+          "bar1:C1",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A2",
+          "lpc1768:P2.1",
+          "green"
+        ],
+        [
+          "bar1:C2",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A3",
+          "lpc1768:P2.2",
+          "green"
+        ],
+        [
+          "bar1:C3",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A4",
+          "lpc1768:P2.3",
+          "green"
+        ],
+        [
+          "bar1:C4",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A5",
+          "lpc1768:P2.4",
+          "green"
+        ],
+        [
+          "bar1:C5",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A6",
+          "lpc1768:P2.5",
+          "green"
+        ],
+        [
+          "bar1:C6",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A7",
+          "lpc1768:P2.6",
+          "green"
+        ],
+        [
+          "bar1:C7",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A8",
+          "lpc1768:P2.7",
+          "green"
+        ],
+        [
+          "bar1:C8",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A9",
+          "lpc1768:P2.8",
+          "green"
+        ],
+        [
+          "bar1:C9",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A10",
+          "lpc1768:P2.9",
+          "green"
+        ],
+        [
+          "bar1:C10",
+          "lpc1768:GND.3",
+          "black"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hcsr04_distance",
+    "title": "HC-SR04 ultrasonic distance (TIM2 stopwatch, Serial Monitor)",
+    "file": "hcsr04_distance.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "hc1",
+          "type": "hcsr04",
+          "x": 260,
+          "y": 100,
+          "attrs": {
+            "distance": "100",
+            "model": "HC-SR04"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "hc1:VCC",
+          "bluepill:5V",
+          "red"
+        ],
+        [
+          "hc1:GND",
+          "bluepill:GND.2",
+          "black"
+        ],
+        [
+          "hc1:TRIG",
+          "bluepill:PB0",
+          "green"
+        ],
+        [
+          "hc1:ECHO",
+          "bluepill:PB1",
+          "blue"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "dht11_read",
+    "title": "DHT11 temperature + humidity (one-wire protocol, Serial Monitor)",
+    "file": "dht11_read.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "dh1",
+          "type": "dht11",
+          "x": 280,
+          "y": 120,
+          "attrs": {
+            "temperature": "24",
+            "humidity": "50",
+            "pullup": "on"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "dh1:VCC",
+          "bluepill:3V3.2",
+          "red"
+        ],
+        [
+          "dh1:GND",
+          "bluepill:GND.2",
+          "black"
+        ],
+        [
+          "dh1:SDA",
+          "bluepill:PB0",
+          "green"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "pir_motion",
+    "title": "PIR motion sensor (HC-SR501) lights the on-board LED",
+    "file": "pir_motion.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "pir1",
+          "type": "pir",
+          "x": 320,
+          "y": 140,
+          "attrs": {
+            "hold": "3",
+            "warmup": "5"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "pir1:VCC",
+          "bluepill:5V",
+          "red"
+        ],
+        [
+          "pir1:GND",
+          "bluepill:GND.2",
+          "black"
+        ],
+        [
+          "pir1:OUT",
+          "bluepill:PB0",
+          "green"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "analog_sensors",
+    "title": "LDR light + NTC temperature modules on the ADC (Serial Monitor)",
+    "file": "analog_sensors.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "ldr1",
+          "type": "ldr",
+          "x": 280,
+          "y": 100,
+          "attrs": {
+            "lux": "500",
+            "threshold": "200"
+          }
+        },
+        {
+          "id": "ntc1",
+          "type": "ntc",
+          "x": 280,
+          "y": 260,
+          "attrs": {
+            "temperature": "24"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "ldr1:VCC",
+          "bluepill:3V3.2",
+          "red"
+        ],
+        [
+          "ldr1:GND",
+          "bluepill:GND.2",
+          "black"
+        ],
+        [
+          "ldr1:AO",
+          "bluepill:PA0",
+          "orange"
+        ],
+        [
+          "ntc1:VCC",
+          "bluepill:3V3.2",
+          "red"
+        ],
+        [
+          "ntc1:GND",
+          "bluepill:GND.2",
+          "black"
+        ],
+        [
+          "ntc1:OUT",
+          "bluepill:PA1",
+          "blue"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_hcsr04",
+    "board": "lpc1768",
+    "title": "LPC1768 HC-SR04 ultrasonic distance (Timer0 stopwatch, 5 V supply part)",
+    "file": "lpc_hcsr04.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "hc1",
+          "type": "hcsr04",
+          "x": 200,
+          "y": 395,
+          "attrs": {
+            "distance": "100",
+            "model": "HC-SR04"
+          }
+        },
+        {
+          "id": "psu1",
+          "type": "psu5",
+          "x": 470,
+          "y": 405,
+          "attrs": {}
+        }
+      ],
+      "wires": [
+        [
+          "psu1:5V",
+          "hc1:VCC",
+          "red"
+        ],
+        [
+          "psu1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "hc1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "hc1:TRIG",
+          "lpc1768:P2.0",
+          "green"
+        ],
+        [
+          "hc1:ECHO",
+          "lpc1768:P2.1",
+          "blue"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_dht11",
+    "board": "lpc1768",
+    "title": "LPC1768 DHT11 temperature + humidity (open-drain line on P2.0)",
+    "file": "lpc_dht11.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "dh1",
+          "type": "dht11",
+          "x": 200,
+          "y": 395,
+          "attrs": {
+            "temperature": "24",
+            "humidity": "50",
+            "pullup": "on"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "dh1:VCC",
+          "lpc1768:3V3.3",
+          "red"
+        ],
+        [
+          "dh1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "dh1:SDA",
+          "lpc1768:P2.0",
+          "green"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_ldr_ntc",
+    "board": "lpc1768",
+    "title": "LPC1768 LDR + NTC modules on the ADC (AD0.5 / AD0.4)",
+    "file": "lpc_ldr_ntc.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "ldr1",
+          "type": "ldr",
+          "x": 140,
+          "y": 395,
+          "attrs": {
+            "lux": "500",
+            "threshold": "200"
+          }
+        },
+        {
+          "id": "ntc1",
+          "type": "ntc",
+          "x": 320,
+          "y": 395,
+          "attrs": {
+            "temperature": "24"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "ldr1:VCC",
+          "lpc1768:3V3.3",
+          "red"
+        ],
+        [
+          "ldr1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "ldr1:AO",
+          "lpc1768:P1.31",
+          "orange"
+        ],
+        [
+          "ntc1:VCC",
+          "lpc1768:3V3.3",
+          "red"
+        ],
+        [
+          "ntc1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "ntc1:OUT",
+          "lpc1768:P1.30",
+          "blue"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "scope_demo",
+    "title": "Oscilloscope (DSO): PWM, UART and GPIO signals on four channels",
+    "file": "scope_demo.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "osc1",
+          "type": "dso",
+          "x": 300,
+          "y": 100,
+          "attrs": {
+            "tdiv": "0.001",
+            "tlev": "1.65",
+            "tsrc": "1",
+            "v1": "2",
+            "v2": "2",
+            "v3": "2",
+            "v4": "2",
+            "p1": "2.2",
+            "p2": "0.7",
+            "p3": "-0.8",
+            "p4": "-2.3"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "osc1:CH1",
+          "bluepill:PA0",
+          "yellow"
+        ],
+        [
+          "osc1:CH2",
+          "bluepill:PA6",
+          "cyan"
+        ],
+        [
+          "osc1:CH3",
+          "bluepill:PA9",
+          "magenta"
+        ],
+        [
+          "osc1:CH4",
+          "bluepill:PB0",
+          "green"
+        ],
+        [
+          "osc1:GND",
+          "bluepill:GND.2",
+          "black"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cro_demo",
+    "title": "CRO (analog oscilloscope): two PWM signals, phosphor screen and X-Y",
+    "file": "scope_demo.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "cro1",
+          "type": "cro",
+          "x": 300,
+          "y": 100,
+          "attrs": {
+            "tdiv": "0.001",
+            "tlev": "1.65",
+            "v1": "2",
+            "v2": "2",
+            "p1": "1.8",
+            "p2": "-1.6"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "cro1:CH1",
+          "bluepill:PA0",
+          "yellow"
+        ],
+        [
+          "cro1:CH2",
+          "bluepill:PA6",
+          "cyan"
+        ],
+        [
+          "cro1:GND",
+          "bluepill:GND.2",
+          "black"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "dht11_scope",
+    "title": "DHT11 protocol on the oscilloscope (PB0 data line)",
+    "file": "dht11_read.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "dh1",
+          "type": "dht11",
+          "x": 280,
+          "y": 120,
+          "attrs": {
+            "temperature": "24",
+            "humidity": "50",
+            "pullup": "on"
+          }
+        },
+        {
+          "id": "osc1",
+          "type": "dso",
+          "x": 420,
+          "y": 120,
+          "attrs": {
+            "tdiv": "0.0005",
+            "tlev": "1.65",
+            "tsrc": "1",
+            "tslope": "rise",
+            "tmode": "normal",
+            "hpos": "-4",
+            "e2": "0",
+            "e3": "0",
+            "e4": "0",
+            "v1": "2",
+            "p1": "0"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "dh1:VCC",
+          "bluepill:3V3.2",
+          "red"
+        ],
+        [
+          "dh1:GND",
+          "bluepill:GND.2",
+          "black"
+        ],
+        [
+          "dh1:SDA",
+          "bluepill:PB0",
+          "green"
+        ],
+        [
+          "osc1:CH1",
+          "bluepill:PB0",
+          "yellow"
+        ],
+        [
+          "osc1:GND",
+          "bluepill:GND.2",
+          "black"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hcsr04_scope",
+    "title": "HC-SR04 TRIG and ECHO on the oscilloscope (PB0 / PB1)",
+    "file": "hcsr04_distance.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "hc1",
+          "type": "hcsr04",
+          "x": 260,
+          "y": 100,
+          "attrs": {
+            "distance": "100",
+            "model": "HC-SR04"
+          }
+        },
+        {
+          "id": "osc1",
+          "type": "dso",
+          "x": 420,
+          "y": 200,
+          "attrs": {
+            "tdiv": "0.002",
+            "tlev": "1.65",
+            "tsrc": "1",
+            "tslope": "rise",
+            "tmode": "auto",
+            "hpos": "-4",
+            "e3": "0",
+            "e4": "0",
+            "v1": "2",
+            "v2": "2",
+            "p1": "1.5",
+            "p2": "-1.5"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "hc1:VCC",
+          "bluepill:5V",
+          "red"
+        ],
+        [
+          "hc1:GND",
+          "bluepill:GND.2",
+          "black"
+        ],
+        [
+          "hc1:TRIG",
+          "bluepill:PB0",
+          "green"
+        ],
+        [
+          "hc1:ECHO",
+          "bluepill:PB1",
+          "blue"
+        ],
+        [
+          "osc1:CH1",
+          "bluepill:PB0",
+          "yellow"
+        ],
+        [
+          "osc1:CH2",
+          "bluepill:PB1",
+          "cyan"
+        ],
+        [
+          "osc1:GND",
+          "bluepill:GND.2",
+          "black"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "eeprom_scope",
+    "title": "I2C bus of the EEPROM on the oscilloscope (SCL / SDA)",
+    "file": "eeprom_counter.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "ee1",
+          "type": "at24",
+          "x": 340,
+          "y": 240,
+          "attrs": {
+            "size": "24C32",
+            "wp": "0"
+          }
+        },
+        {
+          "id": "r1",
+          "type": "res",
+          "x": 560,
+          "y": 80,
+          "attrs": {
+            "value": "4700"
+          }
+        },
+        {
+          "id": "r2",
+          "type": "res",
+          "x": 560,
+          "y": 120,
+          "attrs": {
+            "value": "4700"
+          }
+        },
+        {
+          "id": "osc1",
+          "type": "dso",
+          "x": 340,
+          "y": 300,
+          "attrs": {
+            "tdiv": "0.0002",
+            "tlev": "1.65",
+            "tsrc": "2",
+            "tslope": "fall",
+            "tmode": "normal",
+            "hpos": "-4",
+            "e3": "0",
+            "e4": "0",
+            "v1": "2",
+            "v2": "2",
+            "p1": "1.5",
+            "p2": "-1.5"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "ee1:GND",
+          "bluepill:GND.3",
+          "black"
+        ],
+        [
+          "ee1:VCC",
+          "bluepill:3V3.2",
+          "red"
+        ],
+        [
+          "ee1:SCL",
+          "bluepill:PB10",
+          "green"
+        ],
+        [
+          "ee1:SDA",
+          "bluepill:PB11",
+          "blue"
+        ],
+        [
+          "r1:1",
+          "bluepill:PB10",
+          "green"
+        ],
+        [
+          "r1:2",
+          "bluepill:3V3.2",
+          "red"
+        ],
+        [
+          "r2:1",
+          "bluepill:PB11",
+          "blue"
+        ],
+        [
+          "r2:2",
+          "bluepill:3V3.2",
+          "red"
+        ],
+        [
+          "osc1:CH1",
+          "bluepill:PB10",
+          "yellow"
+        ],
+        [
+          "osc1:CH2",
+          "bluepill:PB11",
+          "cyan"
+        ],
+        [
+          "osc1:GND",
+          "bluepill:GND.2",
+          "black"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_scope",
+    "board": "lpc1768",
+    "title": "LPC1768 oscilloscope: timer interrupts and UART0 on three channels",
+    "file": "lpc_scope.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "osc1",
+          "type": "dso",
+          "x": 160,
+          "y": 395,
+          "attrs": {
+            "tdiv": "0.0005",
+            "tlev": "1.65",
+            "tsrc": "1",
+            "e4": "0",
+            "v1": "2",
+            "v2": "2",
+            "v3": "2",
+            "p1": "2.2",
+            "p2": "0.4",
+            "p3": "-1.4"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "osc1:CH1",
+          "lpc1768:P2.0",
+          "yellow"
+        ],
+        [
+          "osc1:CH2",
+          "lpc1768:P2.1",
+          "cyan"
+        ],
+        [
+          "osc1:CH3",
+          "lpc1768:P0.2",
+          "magenta"
+        ],
+        [
+          "osc1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_servo",
+    "board": "lpc1768",
+    "title": "LPC1768 servo on PWM1.1: 50 Hz, pulse sweeps 1.0 to 2.0 ms",
+    "file": "lpc_servo.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "sv1",
+          "type": "servo",
+          "x": 200,
+          "y": 395,
+          "attrs": {
+            "min": "1000",
+            "max": "2000"
+          }
+        },
+        {
+          "id": "psu1",
+          "type": "psu5",
+          "x": 470,
+          "y": 405,
+          "attrs": {}
+        }
+      ],
+      "wires": [
+        [
+          "psu1:5V",
+          "sv1:V+",
+          "red"
+        ],
+        [
+          "psu1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "sv1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "sv1:PWM",
+          "lpc1768:P2.0",
+          "orange"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_buzzer",
+    "board": "lpc1768",
+    "title": "LPC1768 buzzer on a timer match output: a scale on MAT2.0 (P0.6)",
+    "file": "lpc_buzzer.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "bz1",
+          "type": "buzz",
+          "x": 470,
+          "y": 430,
+          "attrs": {
+            "sound": "on"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "bz1:1",
+          "lpc1768:P0.6",
+          "green"
+        ],
+        [
+          "bz1:2",
+          "lpc1768:GND.3",
+          "black"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_spi_595",
+    "board": "lpc1768",
+    "title": "LPC1768 SPI (SSP0): 74HC595 shift register with 8 LEDs",
+    "file": "lpc_spi_595.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "hc1",
+          "type": "hc595",
+          "x": 460,
+          "y": 360,
+          "attrs": {}
+        },
+        {
+          "id": "bar1",
+          "type": "bar",
+          "x": 460,
+          "y": 500,
+          "attrs": {
+            "color": "green"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "hc1:VCC",
+          "lpc1768:3V3.1",
+          "red"
+        ],
+        [
+          "hc1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "hc1:OE",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "hc1:SRCLR",
+          "lpc1768:3V3.1",
+          "red"
+        ],
+        [
+          "hc1:SRCLK",
+          "lpc1768:P0.15",
+          "yellow"
+        ],
+        [
+          "hc1:SER",
+          "lpc1768:P0.18",
+          "green"
+        ],
+        [
+          "hc1:RCLK",
+          "lpc1768:P0.16",
+          "blue"
+        ],
+        [
+          "bar1:A1",
+          "hc1:Q0",
+          "green"
+        ],
+        [
+          "bar1:C1",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A2",
+          "hc1:Q1",
+          "green"
+        ],
+        [
+          "bar1:C2",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A3",
+          "hc1:Q2",
+          "green"
+        ],
+        [
+          "bar1:C3",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A4",
+          "hc1:Q3",
+          "green"
+        ],
+        [
+          "bar1:C4",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A5",
+          "hc1:Q4",
+          "green"
+        ],
+        [
+          "bar1:C5",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A6",
+          "hc1:Q5",
+          "green"
+        ],
+        [
+          "bar1:C6",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A7",
+          "hc1:Q6",
+          "green"
+        ],
+        [
+          "bar1:C7",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A8",
+          "hc1:Q7",
+          "green"
+        ],
+        [
+          "bar1:C8",
+          "lpc1768:GND.3",
+          "black"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_spi_flash",
+    "board": "lpc1768",
+    "title": "LPC1768 SPI (SSP0): W25Q32 flash, erase / program / read back",
+    "file": "lpc_spi_flash.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "fl1",
+          "type": "w25q",
+          "x": 200,
+          "y": 395,
+          "attrs": {
+            "model": "W25Q32"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "fl1:VCC",
+          "lpc1768:3V3.1",
+          "red"
+        ],
+        [
+          "fl1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "fl1:WP",
+          "lpc1768:3V3.1",
+          "red"
+        ],
+        [
+          "fl1:HOLD",
+          "lpc1768:3V3.1",
+          "red"
+        ],
+        [
+          "fl1:CLK",
+          "lpc1768:P0.15",
+          "yellow"
+        ],
+        [
+          "fl1:DI",
+          "lpc1768:P0.18",
+          "green"
+        ],
+        [
+          "fl1:DO",
+          "lpc1768:P0.17",
+          "blue"
+        ],
+        [
+          "fl1:CS",
+          "lpc1768:P0.16",
+          "orange"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_spi_max7219",
+    "board": "lpc1768",
+    "title": "LPC1768 SPI (SSP0): MAX7219 8-digit 7-segment counter",
+    "file": "lpc_spi_max7219.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "mx1",
+          "type": "max7219seg",
+          "x": 200,
+          "y": 395,
+          "attrs": {
+            "color": "red"
+          }
+        },
+        {
+          "id": "psu1",
+          "type": "psu5",
+          "x": 520,
+          "y": 405,
+          "attrs": {}
+        }
+      ],
+      "wires": [
+        [
+          "psu1:5V",
+          "mx1:VCC",
+          "red"
+        ],
+        [
+          "psu1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "mx1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "mx1:CLK",
+          "lpc1768:P0.15",
+          "yellow"
+        ],
+        [
+          "mx1:DIN",
+          "lpc1768:P0.18",
+          "green"
+        ],
+        [
+          "mx1:CS",
+          "lpc1768:P0.16",
+          "blue"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_spi_mcp3008",
+    "board": "lpc1768",
+    "title": "LPC1768 SPI (SSP0): MCP3008 ADC with a pot (CH0) and an LDR (CH1)",
+    "file": "lpc_spi_mcp3008.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "mcp1",
+          "type": "mcp3008",
+          "x": 200,
+          "y": 395,
+          "attrs": {}
+        },
+        {
+          "id": "pot1",
+          "type": "pot",
+          "x": 440,
+          "y": 390,
+          "attrs": {}
+        },
+        {
+          "id": "ldr1",
+          "type": "ldr",
+          "x": 560,
+          "y": 395,
+          "attrs": {
+            "lux": "500",
+            "threshold": "200"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "mcp1:VCC",
+          "lpc1768:3V3.1",
+          "red"
+        ],
+        [
+          "mcp1:VREF",
+          "lpc1768:3V3.1",
+          "red"
+        ],
+        [
+          "mcp1:AGND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "mcp1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "mcp1:CLK",
+          "lpc1768:P0.15",
+          "yellow"
+        ],
+        [
+          "mcp1:DIN",
+          "lpc1768:P0.18",
+          "green"
+        ],
+        [
+          "mcp1:DOUT",
+          "lpc1768:P0.17",
+          "orange"
+        ],
+        [
+          "mcp1:CS",
+          "lpc1768:P0.16",
+          "blue"
+        ],
+        [
+          "pot1:SIG",
+          "mcp1:CH0",
+          "orange"
+        ],
+        [
+          "pot1:VCC",
+          "lpc1768:3V3.3",
+          "red"
+        ],
+        [
+          "pot1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "ldr1:AO",
+          "mcp1:CH1",
+          "orange"
+        ],
+        [
+          "ldr1:VCC",
+          "lpc1768:3V3.3",
+          "red"
+        ],
+        [
+          "ldr1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_spi_sd",
+    "board": "lpc1768",
+    "title": "LPC1768 SPI (SSP0): SD / SDHC card, init, write and read back a block",
+    "file": "lpc_spi_sd.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "sd1",
+          "type": "sdcard",
+          "x": 200,
+          "y": 395,
+          "attrs": {
+            "type": "SDHC 4 GB",
+            "board": "bare card"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "sd1:VCC",
+          "lpc1768:3V3.1",
+          "red"
+        ],
+        [
+          "sd1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "sd1:CLK",
+          "lpc1768:P0.15",
+          "yellow"
+        ],
+        [
+          "sd1:DI",
+          "lpc1768:P0.18",
+          "green"
+        ],
+        [
+          "sd1:DO",
+          "lpc1768:P0.17",
+          "orange"
+        ],
+        [
+          "sd1:CS",
+          "lpc1768:P0.16",
+          "blue"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_spi_tft",
+    "board": "lpc1768",
+    "title": "LPC1768 SPI (SSP0): ST7735 1.8\" TFT, colour bars, text and an animation",
+    "file": "lpc_spi_tft.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "tft1",
+          "type": "tft7735",
+          "x": 200,
+          "y": 380,
+          "attrs": {
+            "board": "bare 3.3 V"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "tft1:VCC",
+          "lpc1768:3V3.1",
+          "red"
+        ],
+        [
+          "tft1:LED",
+          "lpc1768:3V3.1",
+          "red"
+        ],
+        [
+          "tft1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "tft1:SCK",
+          "lpc1768:P0.15",
+          "yellow"
+        ],
+        [
+          "tft1:MOSI",
+          "lpc1768:P0.18",
+          "green"
+        ],
+        [
+          "tft1:CS",
+          "lpc1768:P0.16",
+          "blue"
+        ],
+        [
+          "tft1:DC",
+          "lpc1768:P0.4",
+          "orange"
+        ],
+        [
+          "tft1:RST",
+          "lpc1768:P0.5",
+          "purple"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_spi_matrix",
+    "board": "lpc1768",
+    "title": "LPC1768 SPI (SSP0): 4 chained MAX7219 8x8 matrices, scrolling text",
+    "file": "lpc_spi_matrix.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "mx1",
+          "type": "max7219m4",
+          "x": 200,
+          "y": 395,
+          "attrs": {
+            "color": "red"
+          }
+        },
+        {
+          "id": "psu1",
+          "type": "psu5",
+          "x": 560,
+          "y": 405,
+          "attrs": {}
+        }
+      ],
+      "wires": [
+        [
+          "psu1:5V",
+          "mx1:VCC",
+          "red"
+        ],
+        [
+          "psu1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "mx1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "mx1:CLK",
+          "lpc1768:P0.15",
+          "yellow"
+        ],
+        [
+          "mx1:DIN",
+          "lpc1768:P0.18",
+          "green"
+        ],
+        [
+          "mx1:CS",
+          "lpc1768:P0.16",
+          "blue"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_dma_memcpy",
+    "board": "lpc1768",
+    "title": "LPC1768 GPDMA: memory to memory copy, fill and a bus error, timed against the CPU",
+    "file": "lpc_dma_memcpy.c",
+    "circuit": {
+      "parts": [],
+      "wires": []
+    }
+  },
+  {
+    "id": "lpc_dma_lli",
+    "board": "lpc1768",
+    "title": "LPC1768 GPDMA: scatter / gather with a linked list (one channel builds a frame from three pieces)",
+    "file": "lpc_dma_lli.c",
+    "circuit": {
+      "parts": [],
+      "wires": []
+    }
+  },
+  {
+    "id": "lpc_dma_uart",
+    "board": "lpc1768",
+    "title": "LPC1768 GPDMA: UART0 transmit and receive by DMA (type 8 characters in the serial monitor)",
+    "file": "lpc_dma_uart.c",
+    "circuit": {
+      "parts": [],
+      "wires": []
+    }
+  },
+  {
+    "id": "lpc_dma_adc",
+    "board": "lpc1768",
+    "title": "LPC1768 GPDMA: 64 ADC conversions into memory without the CPU",
+    "file": "lpc_dma_adc.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "pot1",
+          "type": "pot",
+          "x": 320,
+          "y": 390,
+          "attrs": {}
+        }
+      ],
+      "wires": [
+        [
+          "pot1:SIG",
+          "lpc1768:P1.31",
+          "orange"
+        ],
+        [
+          "pot1:VCC",
+          "lpc1768:3V3.3",
+          "red"
+        ],
+        [
+          "pot1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_dma_gpio",
+    "board": "lpc1768",
+    "title": "LPC1768 GPDMA: Timer0-paced DMA sweeps a LED bar with no CPU involvement",
+    "file": "lpc_dma_gpio.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "bar1",
+          "type": "bar",
+          "x": 80,
+          "y": 400,
+          "attrs": {
+            "color": "green"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "bar1:A1",
+          "lpc1768:P2.0",
+          "green"
+        ],
+        [
+          "bar1:C1",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A2",
+          "lpc1768:P2.1",
+          "green"
+        ],
+        [
+          "bar1:C2",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A3",
+          "lpc1768:P2.2",
+          "green"
+        ],
+        [
+          "bar1:C3",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A4",
+          "lpc1768:P2.3",
+          "green"
+        ],
+        [
+          "bar1:C4",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A5",
+          "lpc1768:P2.4",
+          "green"
+        ],
+        [
+          "bar1:C5",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A6",
+          "lpc1768:P2.5",
+          "green"
+        ],
+        [
+          "bar1:C6",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A7",
+          "lpc1768:P2.6",
+          "green"
+        ],
+        [
+          "bar1:C7",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A8",
+          "lpc1768:P2.7",
+          "green"
+        ],
+        [
+          "bar1:C8",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A9",
+          "lpc1768:P2.8",
+          "green"
+        ],
+        [
+          "bar1:C9",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "bar1:A10",
+          "lpc1768:P2.9",
+          "green"
+        ],
+        [
+          "bar1:C10",
+          "lpc1768:GND.3",
+          "black"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_dma_dac",
+    "board": "lpc1768",
+    "title": "LPC1768 GPDMA + DAC: a 1 kHz sine wave from a table, read back by the ADC and shown on the oscilloscope",
+    "file": "lpc_dma_dac.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "osc1",
+          "type": "dso",
+          "x": 160,
+          "y": 395,
+          "attrs": {
+            "tdiv": "0.0005",
+            "tlev": "1.65",
+            "tsrc": "1",
+            "e2": "0",
+            "e3": "0",
+            "e4": "0"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "osc1:CH1",
+          "lpc1768:P0.26",
+          "yellow"
+        ],
+        [
+          "osc1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "lpc1768:P0.26",
+          "lpc1768:P0.23",
+          "orange"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lpc_dma_tft",
+    "board": "lpc1768",
+    "title": "LPC1768 GPDMA + SSP0: full-screen TFT fills streamed by DMA (20 linked list items)",
+    "file": "lpc_dma_tft.c",
+    "circuit": {
+      "parts": [
+        {
+          "id": "tft1",
+          "type": "tft7735",
+          "x": 200,
+          "y": 380,
+          "attrs": {
+            "board": "bare 3.3 V"
+          }
+        }
+      ],
+      "wires": [
+        [
+          "tft1:VCC",
+          "lpc1768:3V3.1",
+          "red"
+        ],
+        [
+          "tft1:LED",
+          "lpc1768:3V3.1",
+          "red"
+        ],
+        [
+          "tft1:GND",
+          "lpc1768:GND.3",
+          "black"
+        ],
+        [
+          "tft1:SCK",
+          "lpc1768:P0.15",
+          "yellow"
+        ],
+        [
+          "tft1:MOSI",
+          "lpc1768:P0.18",
+          "green"
+        ],
+        [
+          "tft1:CS",
+          "lpc1768:P0.16",
+          "blue"
+        ],
+        [
+          "tft1:DC",
+          "lpc1768:P0.4",
+          "orange"
+        ],
+        [
+          "tft1:RST",
+          "lpc1768:P0.5",
+          "purple"
+        ]
+      ]
+    }
+  }
+]
